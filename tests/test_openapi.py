@@ -71,7 +71,7 @@ def test_upstream_subset_is_attributed():
 def test_spec_implements_c2pa_specification_version():
     from iscc_c2pa_resolver.app import SPEC_VERSION
 
-    assert UPSTREAM["info"]["version"] == SPEC_VERSION
+    assert OURS["info"]["version"] == UPSTREAM["info"]["version"] == SPEC_VERSION
 
 
 @pytest.mark.parametrize(("path", "method"), UPSTREAM_OPERATIONS)
@@ -122,6 +122,7 @@ def test_spec_paths_match_app_routes(settings):
         (route.path_format, method)  # path without converters such as ":path"
         for route in app.routes
         for method in getattr(route, "methods", None) or ()
-        if route.path.startswith(("/v1/", "/.well-known/")) and method != "HEAD"  # implied by GET (RFC 9110)
+        if (route.path == "/v1" or route.path.startswith(("/v1/", "/.well-known/")))
+        and method != "HEAD"  # implied by GET (RFC 9110)
     }
     assert documented == routed

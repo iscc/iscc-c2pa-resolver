@@ -1,6 +1,6 @@
 [project]
 name = "iscc-c2pa-resolver"
-version = "0.2.0"
+version = "0.2.1"
 description = "C2PA Soft Binding Resolution API for ISCC (io.iscc.v0) on top of the ISCC Discovery Protocol"
 authors = [{ name = "Titusz Pan", email = "tp@py7.de" }]
 readme = "README.md"
@@ -133,8 +133,8 @@ formatters = ["ruff-format"]
 sync-c2pa = { cmd = "python scripts/sync_c2pa_openapi.py", help = "Copy the implemented subset of the C2PA OpenAPI from a specs-core checkout" }
 vendor-c2pa-web = { cmd = "python scripts/vendor_c2pa_web.py", help = "Download and precompress the in-browser C2PA reader and the C2PA trust list" }
 codegen = { sequence = [{ cmd = "python scripts/openapi_json.py" }, { cmd = "datamodel-codegen" }, { cmd = "ruff check --fix --quiet iscc_c2pa_resolver/schema" }, { cmd = "ruff format --quiet iscc_c2pa_resolver/schema" }], help = "Generate openapi.json and pydantic models from openapi.yaml" }
-format = { sequence = [{ cmd = "ruff format ." }, { cmd = "ruff check --fix ." }, { cmd = "mdformat README.md CLAUDE.md SECURITY.md docs" }], help = "Format and autofix code and docs" }
-lint = { sequence = [{ cmd = "ruff format --check ." }, { cmd = "ruff check ." }, { cmd = "mdformat --check README.md CLAUDE.md SECURITY.md docs" }], help = "Check formatting and lint rules" }
+format = { sequence = [{ cmd = "ruff format ." }, { cmd = "ruff check --fix ." }, { cmd = "mdformat README.md CLAUDE.md SECURITY.md CHANGELOG.md docs" }], help = "Format and autofix code and docs" }
+lint = { sequence = [{ cmd = "ruff format --check ." }, { cmd = "ruff check ." }, { cmd = "mdformat --check README.md CLAUDE.md SECURITY.md CHANGELOG.md docs" }], help = "Check formatting and lint rules" }
 typecheck = { cmd = "pyright", help = "Static type check" }
 test = { cmd = "pytest --cov --cov-report=term-missing --cov-report=xml", help = "Run tests with 100% branch coverage gate" }
 test-js = { cmd = "node --test --experimental-test-coverage --test-coverage-include=iscc_c2pa_resolver/static/credentials.js --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/js/*.test.mjs", help = "Run the landing page JavaScript tests with a 100% coverage gate (needs Node 22.8+)" }

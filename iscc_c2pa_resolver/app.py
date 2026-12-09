@@ -343,6 +343,7 @@ ROUTES = [
     (f"{API_PREFIX}/services/supportedAlgorithms", supported_algorithms, "GET"),
     (f"{API_PREFIX}/services/capabilities", capabilities, "GET"),
     (f"{API_PREFIX}/services/status", status, "GET"),
+    (API_PREFIX, discovery, "GET"),  # the API base resolves as a link; "/v1/" redirects here
     ("/.well-known/c2pa-soft-binding-resolution", discovery, "GET"),
     ("/", root, "GET"),
     ("/docs", docs, "GET"),

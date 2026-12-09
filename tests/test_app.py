@@ -12,6 +12,7 @@ from fastapi.testclient import TestClient
 from iscc_c2pa_resolver import __version__
 from iscc_c2pa_resolver import app as app_module
 from iscc_c2pa_resolver.binding import MAX_VALUE_LENGTH
+from iscc_c2pa_resolver.schema.c2pa import WellKnownDiscovery
 from iscc_c2pa_resolver.settings import Settings
 from tests.conftest import (
     CONTENT,
@@ -211,6 +212,23 @@ def test_capabilities_and_discovery_agree(client):
         "capabilitiesEndpoint": "http://testserver/v1/services/capabilities",
         "statusEndpoint": "http://testserver/v1/services/status",
     }
+
+
+@pytest.mark.parametrize("path", ["/v1", "/v1/"])
+@pytest.mark.parametrize("accept", ["application/json", "text/html,application/xhtml+xml,*/*;q=0.8"])
+def test_api_base_serves_discovery(client, path, accept):
+    response = client.get(path, headers={"Accept": accept})
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "application/json"
+    document = WellKnownDiscovery.model_validate(response.json())
+    assert str(document.apiEndpoint) == "http://testserver/v1"
+    assert response.json() == client.get("/.well-known/c2pa-soft-binding-resolution").json()
+
+
+def test_api_base_with_slash_redirects(client):
+    response = client.get("/v1/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "http://testserver/v1"
 
 
 def test_status(client, net):
@@ -438,6 +456,7 @@ def assert_head_like_get(client, path):
         "/docs",
         "/healthz",
         "/.well-known/c2pa-soft-binding-resolution",
+        "/v1",
         "/v1/services/supportedAlgorithms",
         "/v1/services/capabilities",
         "/v1/services/status",
