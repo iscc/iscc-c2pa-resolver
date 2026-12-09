@@ -31,6 +31,7 @@ OpenAPI definition (`/openapi/c2pa-sbr.json`, CC BY 4.0).
 | `GET /v1/services/capabilities`                 | `info.version` of the OpenAPI document (`2.5.0`), no optional capabilities   |
 | `GET /v1/services/status`                       | `ok`, or `degraded` while the search backend is not ready                    |
 | `GET /.well-known/c2pa-soft-binding-resolution` | Absolute URLs of the API base, capability and status routes                  |
+| `GET /v1`                                       | The same discovery document, so the API base resolves as a link              |
 
 Not implemented: `byContent`, `byReference`, and the store, bindings and receipt routes.
 

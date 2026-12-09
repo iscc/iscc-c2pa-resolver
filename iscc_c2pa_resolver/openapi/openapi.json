@@ -255,6 +255,28 @@
         }
       }
     },
+    "/v1": {
+      "get": {
+        "tags": [
+          "service"
+        ],
+        "summary": "Discovery information at the API base",
+        "description": "An addition to the C2PA API: the API base answers with the discovery document of\n`/.well-known/c2pa-soft-binding-resolution`, so that the API address resolves as a link. `/v1/` redirects\nhere.\n",
+        "operationId": "getApiBase",
+        "responses": {
+          "200": {
+            "description": "Successful operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "c2pa-sbr.json#/components/schemas/c2pa.wellKnownDiscovery"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/.well-known/c2pa-soft-binding-resolution": {
       "get": {
         "tags": [
