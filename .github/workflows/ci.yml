@@ -13,7 +13,7 @@ concurrency:
 permissions: {}
 
 env:
-  UV_VERSION: "0.13.9"
+  UV_VERSION: "0.13.10"
   IMAGE: ghcr.io/${{ github.repository }}
 
 jobs:
