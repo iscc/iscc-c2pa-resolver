@@ -3,13 +3,13 @@
 #
 # Usage: scripts/conformance.sh [API base URL, default http://127.0.0.1:45460/v1]
 #
-# The npm package of harness 1.1.0 lacks the compiled CLI (dist/), so this script installs the package into a
-# temporary directory and runs its tests with Jest directly. CONFORMANCE_DISCOVERY=true makes the checks of the
-# C2PA 2.5 service routes run whatever the caller's environment says.
+# The CLI of harness 1.1.1 fails on Windows (Jest finds no config at the absolute path it is given), so this script
+# installs the package into a temporary directory and runs its tests with Jest directly. CONFORMANCE_DISCOVERY=true
+# makes the checks of the C2PA 2.5 service routes run whatever the caller's environment says.
 set -euo pipefail
 
 BASE_URL="${1:-http://127.0.0.1:45460/v1}"
-HARNESS="@cognitiveproof/softbinding-api-conformance@1.1.0"
+HARNESS="@cognitiveproof/softbinding-api-conformance@1.1.1"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
