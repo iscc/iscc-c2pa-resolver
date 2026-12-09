@@ -31,7 +31,7 @@ repos:
     rev: 1.0.0
     hooks:
       - id: mdformat
-        files: ^(README|CLAUDE|SECURITY)\.md$|^docs/.*\.md$
+        files: ^(README|CLAUDE|SECURITY|CHANGELOG)\.md$|^docs/.*\.md$
         additional_dependencies:
           - "mdformat-mkdocs[recommended]>=6.0.2"
 

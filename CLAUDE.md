@@ -79,3 +79,5 @@ uv run poe vendor-c2pa-web  # refresh the vendored c2pa-web, highgain and C2PA t
     OpenAPI subset in `c2pa-sbr.json` (approved by Titusz). Do not copy other specification text into this public
     repository; link to spec.c2pa.org instead.
 - Commits follow Conventional Commits (`feat:`, `fix:`, `build:`, `docs:`, `ci:`).
+- Every change that users, operators or API clients notice gets a line in `CHANGELOG.md` under
+    `## X.Y.Z - Unreleased`, starting with Added, Changed, Fixed or Updated.

@@ -70,6 +70,7 @@ Every pull request and every push to `main` runs:
 
 ## Release
 
-1. Bump `version` in `pyproject.toml` on `main` and wait for CI to publish the `sha-<sha>` image.
+1. Bump `version` in `pyproject.toml` on `main`, replace `Unreleased` with the date in `CHANGELOG.md`, and wait for
+    CI to publish the `sha-<sha>` image.
 1. Create a GitHub Release `vX.Y.Z` on that commit. The release workflow checks that the tag matches the version
     and retags the tested image as `X.Y.Z` and `latest`.
